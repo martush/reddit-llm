@@ -205,3 +205,8 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Local pipeline data (DuckDB database and ChromaDB store)
+data/*.duckdb
+data/*.duckdb.wal
+data/chroma/

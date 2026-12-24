@@ -26,7 +26,7 @@ def main() -> int:
 
     question = " ".join(sys.argv[1:]).strip()
     if not question:
-        print("Usage: python scripts/ask.py <your question>")
+        print("Usage: python scripts/ask_llama.py <your question>")
         return 2
 
     # Embed query
