@@ -1,4 +1,6 @@
-# scripts/init_db.py
+# scripts/initialize_duckdb.py
+# Run from the repository root: creates data/reddit.duckdb relative to the working directory.
+# The column order of `comments` matters: reddit_scraper.py inserts positionally.
 import duckdb
 from pathlib import Path
 
@@ -15,7 +17,9 @@ CREATE TABLE IF NOT EXISTS posts (
     body TEXT,
     score INTEGER,
     num_comments INTEGER,
-    created_utc TIMESTAMP
+    created_utc TIMESTAMP,
+    permalink TEXT,
+    url TEXT
 );
 """)
 
@@ -26,7 +30,8 @@ CREATE TABLE IF NOT EXISTS comments (
     parent_id TEXT,
     body TEXT,
     score INTEGER,
-    created_utc TIMESTAMP
+    created_utc TIMESTAMP,
+    subreddit TEXT
 );
 """)
 
@@ -36,6 +41,8 @@ CREATE TABLE IF NOT EXISTS comment_tickers (
     ticker TEXT,
     direction TEXT,   -- bullish | bearish | neutral | unknown
     confidence DOUBLE,
+    method TEXT,
+    created_at TIMESTAMP DEFAULT NOW(),
     PRIMARY KEY (comment_id, ticker)
 );
 """)

@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_DIR="/home/martina/Desktop/Git/reddit-llm"
-PYTHON="/home/martina/anaconda3/envs/reddit-llm/bin/python"
+# Defaults: the directory containing this script, and `python3` on PATH.
+# Cron runs with a minimal PATH, so set PYTHON to your environment's interpreter there,
+# e.g. PYTHON=/path/to/env/bin/python /path/to/reddit-llm/run_daily.sh
+BASE_DIR="${BASE_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
+PYTHON="${PYTHON:-python3}"
 
 SCRAPER="${BASE_DIR}/scripts/reddit_scraper.py"
 POSTPROCESS="${BASE_DIR}/scripts/reddit_postprocess.py"

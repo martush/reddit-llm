@@ -16,7 +16,7 @@ Sources (updated each trading day by Nasdaq):
 
 Suggested schedule: weekly (new listings are infrequent).
 Example crontab (every Monday 07:00):
-  0 7 * * 1  /home/martina/anaconda3/envs/reddit-llm/bin/python /home/martina/Desktop/Git/reddit-llm/scripts/refresh_tickers.py
+  0 7 * * 1  /path/to/env/bin/python /path/to/reddit-llm/scripts/refresh_tickers.py
 
 Usage:
   python scripts/refresh_tickers.py
